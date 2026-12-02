@@ -56,3 +56,6 @@
 - name: "human-only"
   color: "000000"
   description: "Agents must never work on this"
+- name: "allow-workflow-changes"
+  color: "5c0000"
+  description: "Maintainer-only: lets the linked agent PR change .github/workflows/"
