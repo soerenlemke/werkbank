@@ -1,0 +1,11 @@
+# yamllint configuration used by CI (.github/workflows/ci.yml).
+extends: default
+
+rules:
+  line-length: disable
+  document-start: disable
+  truthy:
+    # GitHub Actions uses the bare key "on:".
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1
