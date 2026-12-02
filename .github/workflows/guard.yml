@@ -1,0 +1,35 @@
+# Guard: agent PRs (agent/* branches) must not change .github/workflows/ unless a
+# linked issue carries the maintainer-only label "allow-workflow-changes" (ADR 0004).
+#
+# Security: pull_request_target runs this workflow and the guard script as they are on
+# the BASE branch, so a pull request cannot weaken its own guard. The pull request's
+# code is never checked out or executed, and the token is read-only.
+name: Guard
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Check workflow changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: ./scripts/guard-workflow-changes.sh "$REPO" "$PR_NUMBER"
