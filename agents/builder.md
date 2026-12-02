@@ -81,15 +81,21 @@ A pull request **needs feedback work** if any of these is true:
 
 1. **Reviewer verdict:** its newest review whose body starts with
    `<!-- werkbank-reviewer` has `verdict=changes-requested` and `sha=` equal to the
-   PR's current head SHA.
+   PR's current head SHA, **and** you have not posted a `<!-- werkbank-builder -->`
+   conversation comment after that review (`submitted_at`). Once you have answered
+   it, only a new commit — and the reviewer's next review — can raise this again.
    ```bash
    gh api "repos/$REPO/pulls/$PR/reviews?per_page=100" --jq \
      '[.[] | select(.body | startswith("<!-- werkbank-reviewer"))] | last | (.body // "") | split("\n")[0]'
    ```
 2. **Open thread:** a review thread is **not resolved** and its **newest** comment does
-   not start with `<!-- werkbank-builder -->` — nobody has answered it yet. Review
-   comments of one thread share the root's id (`in_reply_to_id`, or the root's own
-   `id`); the newest is the one with the latest `created_at`.
+   not start with `<!-- werkbank-builder -->` — nobody has answered it yet. Each entry
+   of `ccr/review_threads` has `resolved` and `comment_ids` (oldest first; the first
+   is the thread's root); match the ids against the review comments listed above:
+   ```bash
+   gh api "repos/$REPO/pulls/$PR/ccr/review_threads" --jq \
+     '.[] | select(.resolved | not) | "\(.comment_ids[0]) \(.comment_ids[-1])"'   # root, newest
+   ```
 3. **Maintainer request:** a maintainer review (any state, including
    `CHANGES_REQUESTED`) or PR conversation comment asks for a change and was posted
    **after your newest `<!-- werkbank-builder -->` conversation comment** on the PR
@@ -123,6 +129,10 @@ branch, and **end the run** afterwards — never claim a new issue in the same r
    needs a human decision): say why in that comment and run
    `scripts/issue-state.sh "$REPO" "$ISSUE" needs-human "<what is blocked and why>"`.
    That also keeps later runs from picking the PR again until a human has looked.
+   Don't leave a 🔴 reviewer finding unfixed without a new commit unless you take
+   this step: a human settles disagreements with the reviewer. (When the human has
+   decided, they move the issue back to `status:in-review` with
+   `scripts/issue-state.sh`, and the next run picks the PR up again.)
 
 ## Step 3 — Is a run already in progress?
 
