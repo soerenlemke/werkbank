@@ -1,6 +1,6 @@
 # Roadmap
 
-## Phase 0 — Conventions ✅ (in progress)
+## Phase 0 — Conventions ✅
 
 The repository is ready for agents to work in.
 
@@ -11,7 +11,7 @@ The repository is ready for agents to work in.
 - [x] Issue forms (idea, task, bug) and PR template
 - [x] Labels created on GitHub
 - [x] Phase 1 task issues created (#2 – #9)
-- [ ] Phase 1 spec approved (#1)
+- [x] Phase 1 spec approved (#1)
 
 ## Phase 1 — GitHub-native agent loop
 
