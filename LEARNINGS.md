@@ -10,6 +10,14 @@ longer true (in a PR, saying why).
 **Do instead:** ...
 -->
 
+## 2026-12-02 — Telling agent comments from maintainer comments
+**What happened:** Builder, reviewer and maintainer all post as the same GitHub user,
+so every comment has `author_association: OWNER`. Without a marker, the builder's own
+summary comment on a PR looks like new maintainer feedback to the next builder run.
+**Do instead:** Start every agent comment with its role marker
+(`<!-- werkbank-builder -->`, `<!-- werkbank-reviewer ... -->`) and treat only
+unmarked comments by maintainers as maintainer feedback.
+
 ## 2026-12-02 — Reviews on agent pull requests
 **What happened:** Agents act under the maintainer's GitHub account, so every agent PR
 is "the maintainer's own PR". GitHub then refuses `APPROVE` and `REQUEST_CHANGES`
