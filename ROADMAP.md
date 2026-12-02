@@ -15,7 +15,9 @@ The repository is ready for agents to work in.
 
 ## Phase 1 — GitHub-native agent loop
 
-`status:ready` issue → cloud agent → PR → review agent → CI → human merge.
+`status:ready` issue → scheduled builder session (Claude Code in the cloud) → PR →
+scheduled reviewer session + CI → human merge. Runs on the maintainer's Claude
+subscription, no API key ([ADR 0003](decisions/0003-runner-claude-code-cloud.md)).
 Spec: [specs/0001-github-native-agent-loop.md](specs/0001-github-native-agent-loop.md)
 
 ## Phase 2 — Nightshift
@@ -40,3 +42,4 @@ Needs a demo app to run against.
 - "Trust levels": auto-merge for low-risk categories after a track record
 - Metrics: lead time per issue, review rejection rate, cost per merged PR
 - Template repository / `npx create-werkbank` for adoption
+- Second runner: GitHub Actions + `claude-code-action` (API key or OAuth token) for adopters without a subscription
