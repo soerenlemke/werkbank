@@ -1,0 +1,35 @@
+# CI baseline: deterministic checks for every pull request. No AI, no secrets.
+# The job name "ci" is stable: it is the required status check in the main ruleset.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: YAML (yamllint)
+        run: |
+          pip install --quiet yamllint==1.38.0
+          yamllint --strict .github .yamllint.yml
+
+      - name: Shell scripts (shellcheck)
+        run: shellcheck scripts/*.sh
+
+      - name: Markdown relative links
+        run: python3 scripts/check-links.py
