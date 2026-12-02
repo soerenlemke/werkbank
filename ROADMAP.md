@@ -9,7 +9,9 @@ The repository is ready for agents to work in.
 - [x] Spec and decision templates
 - [x] Label definitions + setup script
 - [x] Issue forms (idea, task, bug) and PR template
-- [ ] Labels created on GitHub, Phase 1 spec approved, Phase 1 task issues created
+- [x] Labels created on GitHub
+- [x] Phase 1 task issues created (#2 – #9)
+- [ ] Phase 1 spec approved (#1)
 
 ## Phase 1 — GitHub-native agent loop
 
