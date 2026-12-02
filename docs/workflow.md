@@ -36,7 +36,12 @@ infrastructure.
 Created by [`scripts/setup-labels.sh`](../scripts/setup-labels.sh) from
 [`.github/labels.yml`](../.github/labels.yml).
 
-**Status** — exactly one per open issue:
+**Status** — exactly one per open issue. Change it with
+[`scripts/issue-state.sh`](../scripts/issue-state.sh), which keeps it at exactly one:
+
+```bash
+./scripts/issue-state.sh owner/repo 42 in-progress "Claimed by builder run"
+```
 
 | Label | Meaning |
 |---|---|
