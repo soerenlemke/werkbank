@@ -1,0 +1,58 @@
+# Label definitions for the Werkbank workflow (see docs/workflow.md).
+# Apply with: ./scripts/setup-labels.sh owner/repo
+
+# Status — exactly one per open issue
+- name: "status:triage"
+  color: "ededed"
+  description: "New, not yet looked at"
+- name: "status:needs-spec"
+  color: "fbca04"
+  description: "Worth doing; needs a spec or clarification first"
+- name: "status:ready"
+  color: "0e8a16"
+  description: "Fully specified; an agent may pick it up"
+- name: "status:in-progress"
+  color: "1d76db"
+  description: "Being worked on"
+- name: "status:in-review"
+  color: "5319e7"
+  description: "PR open and under review"
+- name: "status:needs-human"
+  color: "d93f0b"
+  description: "Waiting for a human decision or answer"
+- name: "status:blocked"
+  color: "b60205"
+  description: "Waiting on something else (see comment)"
+
+# Type — one per issue
+- name: "type:idea"
+  color: "c5def5"
+  description: "Raw idea, not yet specified"
+- name: "type:feature"
+  color: "a2eeef"
+  description: "New capability"
+- name: "type:bug"
+  color: "d73a4a"
+  description: "Something is broken"
+- name: "type:chore"
+  color: "e4e669"
+  description: "Maintenance, tooling, dependencies"
+- name: "type:docs"
+  color: "0075ca"
+  description: "Documentation only"
+
+# Size — required before status:ready
+- name: "size:s"
+  color: "c2e0c6"
+  description: "Small: under an hour of agent time"
+- name: "size:m"
+  color: "bfd4f2"
+  description: "Medium: one agent session"
+- name: "size:l"
+  color: "f9d0c4"
+  description: "Large: must be split before it can be ready"
+
+# Special
+- name: "human-only"
+  color: "000000"
+  description: "Agents must never work on this"

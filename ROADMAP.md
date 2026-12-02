@@ -1,0 +1,40 @@
+# Roadmap
+
+## Phase 0 — Conventions ✅ (in progress)
+
+The repository is ready for agents to work in.
+
+- [x] `CLAUDE.md` with rules for agents
+- [x] Workflow, roles and spec format documented (`docs/`)
+- [x] Spec and decision templates
+- [x] Label definitions + setup script
+- [x] Issue forms (idea, task, bug) and PR template
+- [ ] Labels created on GitHub, Phase 1 spec approved, Phase 1 task issues created
+
+## Phase 1 — GitHub-native agent loop
+
+`status:ready` issue → cloud agent → PR → review agent → CI → human merge.
+Spec: [specs/0001-github-native-agent-loop.md](specs/0001-github-native-agent-loop.md)
+
+## Phase 2 — Nightshift
+
+Scheduled runs: triage new issues, pick up the next `status:ready` issue, update
+dependencies, fix flaky tests, write the changelog. Daily digest to the maintainer.
+
+## Phase 3 — Orchestrator
+
+Parallel agents (one worktree each), per-issue budgets and cost reporting, a
+mobile-friendly dashboard ("what is running, what waits for me, what did it cost").
+
+## Phase 4 — Production feedback loop
+
+Errors, logs and user feedback from a running app become triaged issues automatically.
+Needs a demo app to run against.
+
+## Ideas parking lot
+
+- Voice memo → spec draft
+- Preview deployments per PR with screenshots in the PR
+- "Trust levels": auto-merge for low-risk categories after a track record
+- Metrics: lead time per issue, review rejection rate, cost per merged PR
+- Template repository / `npx create-werkbank` for adoption

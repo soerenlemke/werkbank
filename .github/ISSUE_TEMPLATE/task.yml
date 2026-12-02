@@ -1,0 +1,64 @@
+name: 🛠️ Task
+description: A specified, agent-sized piece of work. Must meet the Definition of Ready before it gets status:ready.
+labels: ["status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A task should be finishable by an agent in one session without asking questions.
+        See the Definition of Ready in `docs/workflow.md`.
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      description: Link to the spec in specs/ this task belongs to, or "none" if fully described here.
+      placeholder: specs/0001-github-native-agent-loop.md — task 2
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What is true when this task is done?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements, one per line.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How to verify
+      description: Tests to add or run, commands, manual steps.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and hints
+      description: Relevant files, decisions, pitfalls, dependencies on other issues.
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Estimated size
+      description: Large tasks must be split before they can be ready.
+      options:
+        - "s — under an hour of agent time"
+        - "m — one agent session"
+        - "l — needs splitting"
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+name: 💡 Idea
+description: A rough idea. It will be triaged and, if worth doing, turned into a spec.
+labels: ["type:idea", "status:triage"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should exist that doesn't today? Rough is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Who benefits, and what problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, links, sketches
+    validations:
+      required: false
