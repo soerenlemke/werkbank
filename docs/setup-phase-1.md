@@ -103,9 +103,9 @@ whitespace-only edit did not trigger it).
 | Require status checks to pass | on — `ci` and `guard`, both from **GitHub Actions** |
 
 Why 0 approvals: agents act under your account, and GitHub doesn't let anyone approve
-their own pull request. Instead, conversation resolution blocks the merge while
-**any** review thread is open — 🔴 findings, 🟡 suggestions, the builder's comments
-and your own alike — and you decide by resolving them and merging. If `ci` or
+their own pull request. Instead, every open review thread — including 🟡 suggestions —
+blocks the merge until you resolve it (the builder's and your own comments too), and
+you decide by resolving them and merging. If `ci` or
 `guard` isn't offered in the check picker, open any small pull request first so both
 have run once.
 
