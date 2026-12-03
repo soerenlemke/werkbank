@@ -67,7 +67,8 @@ See [ROADMAP.md](ROADMAP.md).
 3. Write ideas as issues, turn them into specs, split specs into `status:ready` tasks,
    and point Claude Code at them.
 
-Phase 1 will automate step 3.
+To let agents build and review `status:ready` issues on a schedule (Phase 1), follow
+[docs/setup-phase-1.md](docs/setup-phase-1.md) — about 15 minutes.
 
 ## Contributing
 
