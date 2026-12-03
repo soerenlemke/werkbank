@@ -283,6 +283,10 @@ Every run that changed something on GitHub ends with **one summary comment** on 
 issue or pull request it worked on (a run that hands off several abandoned claims in
 Step 3 posts one on each of them). A run with nothing to do posts nothing (rule 8).
 
+A summary on a pull request starts with `<!-- werkbank-builder -->` like every builder
+comment there (Step 2). Comments on issues — claims, `in-review` and `needs-human`
+summaries — carry no marker, so Step 3 can find claims by their first words.
+
 | Run | Where the summary goes |
 |---|---|
 | Built an issue (Step 7) | The `in-review` comment on the issue |
