@@ -107,16 +107,17 @@ For each issue `$N` this prints, find its newest **claim comment by a maintainer
 last added, and any open pull request for it:
 
 ```bash
-gh api "repos/$REPO/issues/$N/comments?per_page=100" --jq \
-  '[.[] | select(.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
-        | select(.body | startswith("Claimed by builder run"))] | last | .created_at // empty'
-gh api "repos/$REPO/issues/$N/events?per_page=100" --jq \
-  '[.[] | select(.event == "labeled" and .label.name == "status:in-progress")] | last | .created_at // empty'
+gh api --paginate "repos/$REPO/issues/$N/comments?per_page=100" | jq -rs \
+  '[add[] | select(.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
+          | select(.body | startswith("Claimed by builder run"))] | last | .created_at // empty'
+gh api --paginate "repos/$REPO/issues/$N/events?per_page=100" | jq -rs \
+  '[add[] | select(.event == "labeled" and .label.name == "status:in-progress")] | last | .created_at // empty'
 gh api "repos/$REPO/pulls?state=open&per_page=100" --jq \
   ".[] | select(.head.ref | startswith(\"agent/$N-\")) | .number"
 ```
 
-The claim time is the claim comment's `created_at`. `scripts/issue-state.sh` adds the
+Both lists come oldest first, so read **every page** (`--paginate`, merged with
+`jq -s 'add'`) before taking `last`. The claim time is the claim comment's `created_at`. `scripts/issue-state.sh` adds the
 label before it posts the comment, so a real builder claim is **newer** than the
 label event.
 
