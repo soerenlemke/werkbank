@@ -17,7 +17,8 @@ commit, and you merge. It takes about **15 minutes**. The loop is described in
 
 There is **no GitHub Actions runner yet** for adopters without a Claude subscription:
 the agents only run as Claude Code cloud sessions
-([ADR 0003](../decisions/0003-runner-claude-code-cloud.md)). Using an Anthropic API
+([ADR 0003](../decisions/0003-runner-claude-code-cloud.md),
+[ADR 0005](../decisions/0005-runner-persistent-sessions.md)). Using an Anthropic API
 key instead is planned for later.
 
 ## How agents are trusted
@@ -36,7 +37,7 @@ Copy these from this repository into yours:
 |---|---|
 | `CLAUDE.md` | Rules for every agent. Adapt the repository map and anything project-specific. |
 | `agents/builder.md`, `agents/reviewer.md` | The role files the scheduled runs follow. |
-| `docs/`, `specs/_template.md`, `decisions/_template.md`, `decisions/0003-runner-claude-code-cloud.md`, `decisions/0004-agent-trust-model.md` | Workflow, spec format, the runner decision and the trust model the role files refer to. |
+| `docs/`, `specs/_template.md`, `decisions/_template.md`, `decisions/0003-runner-claude-code-cloud.md`, `decisions/0004-agent-trust-model.md`, `decisions/0005-runner-persistent-sessions.md` | Workflow, spec format, the runner decisions and the trust model the role files refer to. |
 | `LEARNINGS.md` | Lessons for agents. Keep the GitHub entries; they apply to you too. |
 | `.github/` | Issue forms, PR template, `labels.yml`, `CODEOWNERS` (put in your username), and the `ci` and `guard` workflows. |
 | `scripts/` | `issue-state.sh` (status labels), `guard-workflow-changes.sh` (used by `guard`), `setup-labels.sh`, `check-links.py` (used by `ci`). |
@@ -115,7 +116,7 @@ Each role runs in its own **persistent cloud session**. A scheduled task wakes t
 session every two hours, and each wake-up is a new, unattended run. Persistent sessions
 are used because the session needs the repository attached: a scheduled task that
 starts a fresh session per run can't attach one yet, and its runs then have no GitHub
-access (see [issue #27](https://github.com/soerenlemke/werkbank/issues/27)).
+access (see [ADR 0005](../decisions/0005-runner-persistent-sessions.md)).
 
 For each role:
 
