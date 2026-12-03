@@ -17,7 +17,8 @@ The repository is ready for agents to work in.
 
 `status:ready` issue → scheduled builder session (Claude Code in the cloud) → PR →
 scheduled reviewer session + CI → human merge. Runs on the maintainer's Claude
-subscription, no API key ([ADR 0003](decisions/0003-runner-claude-code-cloud.md)).
+subscription, no API key ([ADR 0003](decisions/0003-runner-claude-code-cloud.md),
+[ADR 0005](decisions/0005-runner-persistent-sessions.md)).
 Spec: [specs/0001-github-native-agent-loop.md](specs/0001-github-native-agent-loop.md)
 
 ## Phase 2 — Nightshift
