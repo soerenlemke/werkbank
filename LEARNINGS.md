@@ -29,7 +29,7 @@ markers at the **start** of a body, never the end. Review threads can be listed 
 resolved from cloud sessions via `GET /repos/{o}/{r}/pulls/{n}/ccr/review_threads` and
 `POST /repos/{o}/{r}/pulls/{n}/ccr/comments/{id}/resolve`. Each thread from that list
 looks like `{"resolved": false, "outdated": false, "path": …, "line": …,
-"comment_ids": [<root>, …], "comments": null}` — read the comment bodies from
+"comment_ids": [<root>, …]}` — read the comment bodies from
 `GET /repos/{o}/{r}/pulls/{n}/comments`.
 
 ## 2026-12-02 — GitHub access from Claude Code cloud sessions
