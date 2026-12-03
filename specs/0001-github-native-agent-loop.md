@@ -36,10 +36,11 @@ The role prompts are the product; runners are interchangeable.
 
 | Runner | How it starts | Paid by | Phase |
 |---|---|---|---|
-| **Claude Code cloud scheduled tasks** | A scheduled task starts a fresh cloud session on a cron schedule | Maintainer's Claude subscription | **1** |
+| **Claude Code cloud scheduled tasks** | A scheduled task wakes a persistent cloud session per role on a cron schedule | Maintainer's Claude subscription | **1** |
 | GitHub Actions + `anthropics/claude-code-action` | Workflow on label / comment events | API key or subscription OAuth token | later |
 
-Decision: [ADR 0003](../decisions/0003-runner-claude-code-cloud.md).
+Decisions: [ADR 0003](../decisions/0003-runner-claude-code-cloud.md), runner details
+superseded by [ADR 0005](../decisions/0005-runner-persistent-sessions.md).
 
 ## Proposed solution
 

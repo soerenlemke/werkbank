@@ -1,6 +1,6 @@
 # 0003 — Phase 1 runs agents as Claude Code cloud scheduled tasks
 
-- **Status:** accepted
+- **Status:** superseded by [0005](0005-runner-persistent-sessions.md) (runner details; the rest still holds)
 - **Date:** 2026-12-02
 
 ## Context
