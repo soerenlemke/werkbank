@@ -7,8 +7,9 @@ repository into a factory: ideas go in, specs get written, AI agents (Claude Cod
 running in the cloud) build the work in small pull requests, other agents review and
 test it, and you approve — from your laptop or your phone.
 
-> Status: **Phase 1** — building the agent loop. The factory is being built by the
-> factory: this repository is its own first customer.
+> Status: **Phase 1 done** — builder and reviewer agents run unattended in the cloud;
+> you merge. The factory is being built by the factory: this repository is its own
+> first customer.
 
 ## The loop
 
@@ -51,7 +52,7 @@ Details: [docs/workflow.md](docs/workflow.md) · Spec format: [docs/spec-format.
 | Phase | Goal | Status |
 |---|---|---|
 | 0 | Repo conventions: CLAUDE.md, spec format, labels, issue/PR templates | ✅ done |
-| 1 | GitHub-native loop: `status:ready` issue → cloud agent → PR → review agent → CI → human merge | 🚧 in progress — [spec](specs/0001-github-native-agent-loop.md) |
+| 1 | GitHub-native loop: `status:ready` issue → cloud agent → PR → review agent → CI → human merge | ✅ done — [spec](specs/0001-github-native-agent-loop.md), [setup guide](docs/setup-phase-1.md) |
 | 2 | Nightshift: scheduled runs that triage, pick the next issue, and tidy up | planned |
 | 3 | Orchestrator: parallel agents, budgets, dashboard | idea |
 | 4 | Production feedback loop: errors and user feedback become issues automatically | idea |

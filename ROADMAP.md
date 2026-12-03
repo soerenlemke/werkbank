@@ -13,13 +13,22 @@ The repository is ready for agents to work in.
 - [x] Phase 1 task issues created (#2 – #9)
 - [x] Phase 1 spec approved (#1)
 
-## Phase 1 — GitHub-native agent loop
+## Phase 1 — GitHub-native agent loop ✅
 
 `status:ready` issue → scheduled builder session (Claude Code in the cloud) → PR →
 scheduled reviewer session + CI → human merge. Runs on the maintainer's Claude
 subscription, no API key ([ADR 0003](decisions/0003-runner-claude-code-cloud.md),
 [ADR 0005](decisions/0005-runner-persistent-sessions.md)).
 Spec: [specs/0001-github-native-agent-loop.md](specs/0001-github-native-agent-loop.md)
+
+- [x] Status script, CI checks, workflow guard, trust model (ADR 0004)
+- [x] Builder and reviewer role files, incl. review feedback, run limits and summaries
+- [x] Factory switched on: two persistent sessions, woken every two hours (#13)
+- [x] End-to-end check: normal issue → merged PR, `human-only` left alone, unclear
+      issue → `status:needs-human` (#13)
+- [x] Setup guide for other repositories ([docs/setup-phase-1.md](docs/setup-phase-1.md))
+
+Follow-up polish: spec 0002 for #26 and #28 (PR #33).
 
 ## Phase 2 — Nightshift
 

@@ -1,7 +1,7 @@
 ---
 id: 0001
 title: GitHub-native agent loop (Phase 1)
-status: approved
+status: done
 owner: human
 ---
 
