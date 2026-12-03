@@ -3,7 +3,7 @@
 This guide turns a GitHub repository into a Werkbank factory: a **builder** agent turns
 `status:ready` issues into pull requests, a **reviewer** agent reviews every new
 commit, and you merge. It takes about **15 minutes**. The loop is described in
-[spec 0001](../specs/0001-github-native-agent-loop.md).
+[spec 0001](https://github.com/soerenlemke/werkbank/blob/main/specs/0001-github-native-agent-loop.md).
 
 ## What you need
 
@@ -36,7 +36,7 @@ Copy these from this repository into yours:
 |---|---|
 | `CLAUDE.md` | Rules for every agent. Adapt the repository map and anything project-specific. |
 | `agents/builder.md`, `agents/reviewer.md` | The role files the scheduled runs follow. |
-| `docs/`, `specs/_template.md`, `decisions/_template.md`, `decisions/0004-agent-trust-model.md` | Workflow, spec format and the trust model the role files refer to. |
+| `docs/`, `specs/_template.md`, `decisions/_template.md`, `decisions/0003-runner-claude-code-cloud.md`, `decisions/0004-agent-trust-model.md` | Workflow, spec format, the runner decision and the trust model the role files refer to. |
 | `LEARNINGS.md` | Lessons for agents. Keep the GitHub entries; they apply to you too. |
 | `.github/` | Issue forms, PR template, `labels.yml`, `CODEOWNERS` (put in your username), and the `ci` and `guard` workflows. |
 | `scripts/` | `issue-state.sh` (status labels), `guard-workflow-changes.sh` (used by `guard`), `setup-labels.sh`, `check-links.py` (used by `ci`). |
@@ -58,8 +58,9 @@ This creates the `status:*`, `type:*` and `size:*` labels plus `human-only` and
 
 Connect your GitHub account to Claude at
 [claude.ai/connect-github](https://claude.ai/connect-github) and install the Claude
-GitHub App on the repository from that page. Cloud sessions reach GitHub through it. They can use the **REST API only** (`gh api repos/...`); GraphQL and
-changes to repository settings are blocked, which is why you do steps 4 and 5 by hand.
+GitHub App on the repository from that page. Cloud sessions reach GitHub through it.
+They can use the **REST API only** (`gh api repos/...`); GraphQL and changes to
+repository settings are blocked, which is why you do steps 4 and 5 by hand.
 
 ## 4. Allow `pull_request_target` for the guard (2 min)
 
@@ -68,11 +69,23 @@ own guard. Since **2 December 2026**, GitHub blocks `pull_request_target` on pub
 repositories by default. Without a policy that allows it, `guard` ends in
 `startup_failure`, never reports, and every pull request stays blocked.
 
-In the repository: **Settings → Actions → Policies** → add an event policy that allows
-`pull_request_target`, ideally only for `.github/workflows/guard.yml`. The exact labels
-in that page may differ; see GitHub's
+In the repository: **Settings → Actions → Policies** → new policy:
+
+| Field | Value |
+|---|---|
+| Policy name | e.g. `Allow pull_request_target for guard` |
+| Enforcement status | **Active** |
+| Target workflows | **Add target → Include by pattern** → `.github/workflows/guard.yml` (remove *All workflows* if it is listed) |
+| Restrict events | on, allowed event: `pull_request_target` only (GitHub preselects all events; deselect the rest) |
+| Restrict actors | off — otherwise `guard` doesn't run for outside contributors and their pull requests stay blocked |
+| Require lockfile | off |
+
+Background: GitHub's
 [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 `guard` never checks out or runs the pull request's code and has a read-only token.
+A pull request that already shows `startup_failure` needs a new `guard` run after you
+create the policy: push a commit or edit the pull request description (a
+whitespace-only edit did not trigger it).
 
 ## 5. Protect `main` with a ruleset (3 min)
 
@@ -86,13 +99,15 @@ in that page may differ; see GitHub's
 | Target branches | Default branch |
 | Restrict deletions | on |
 | Block force pushes | on |
-| Require a pull request before merging | on — **0** required approvals, **require conversation resolution** on, allowed merge method **Squash** only |
+| Require a pull request before merging | on — **0** required approvals, **require conversation resolution** on, allowed merge method **Squash** only. This repository also has `require_extra_approval_for_unattributed_changes` on (its name in the API; the form's label wasn't checked) — turn on the matching option if your form shows it. |
 | Require status checks to pass | on — `ci` and `guard`, both from **GitHub Actions** |
 
 Why 0 approvals: agents act under your account, and GitHub doesn't let anyone approve
-their own pull request. Instead, open 🔴 reviewer threads block the merge through
-conversation resolution, and you decide by merging. If `ci` or `guard` isn't offered
-in the check picker, open any small pull request first so both have run once.
+their own pull request. Instead, conversation resolution blocks the merge while
+**any** review thread is open — 🔴 findings, 🟡 suggestions, the builder's comments
+and your own alike — and you decide by resolving them and merging. If `ci` or
+`guard` isn't offered in the check picker, open any small pull request first so both
+have run once.
 
 ## 6. Create the builder and reviewer runs (4 min)
 
@@ -106,8 +121,10 @@ For each role:
 
 1. In [claude.ai/code](https://claude.ai/code), start a new session with your
    repository selected. Name it `Werkbank builder` (or `Werkbank reviewer`).
-2. Send this as the first message (replace `<owner>/<repo>`, and `builder` with
-   `reviewer` for the reviewer session):
+2. Send this as the first message. Replace `<owner>/<repo>`. For the reviewer
+   session, replace `builder` with `reviewer` and add one more sentence:
+   *Never read the builder's session.* It keeps the review independent of the
+   builder's reasoning ([`agents/reviewer.md`](../agents/reviewer.md) rule 2).
 
    > This session is the Werkbank builder for `<owner>/<repo>`. It is woken by a
    > scheduled task every two hours. Each wake-up is a new, unattended run: follow
@@ -136,7 +153,9 @@ plan.
    from `agent/<n>-…` with `Closes #<n>`.
 3. After the next reviewer run, the pull request has a review starting with
    `🔍 Werkbank reviewer`; `ci` and `guard` are green.
-4. Resolve or answer the threads, and squash-merge.
+4. Resolve every open review thread (answer it first if you disagree) — answering
+   alone doesn't unblock the merge — then squash-merge. Both work in the browser and
+   in the GitHub mobile app.
 
 If nothing happens, open the builder session in claude.ai/code and read its last run.
 
