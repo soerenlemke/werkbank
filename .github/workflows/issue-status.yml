@@ -1,0 +1,50 @@
+# Issue status: keep the status label right when an issue is closed or reopened
+# (spec 0002, part B). No AI, no secrets.
+#
+# Closed as completed → status:done; closed otherwise → status:not-planned;
+# reopened → status:triage. "Run workflow" (workflow_dispatch) backfills every closed
+# issue that has no final status yet.
+#
+# Security: only the issue number is taken from the event, through env:. Titles and
+# bodies are never read. The token can change issue labels and nothing else; label
+# changes made with it don't trigger other workflows.
+name: Issue status
+
+on:
+  issues:
+    types: [closed, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: issue-status-${{ github.event.issue.number || 'backfill' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sync the issue's status label
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: ./scripts/sync-issue-status.sh "$REPO" "$ISSUE_NUMBER"
+
+      - name: Backfill closed issues
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: ./scripts/sync-issue-status.sh "$REPO" --backfill

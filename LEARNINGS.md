@@ -10,6 +10,16 @@ longer true (in a PR, saying why).
 **Do instead:** ...
 -->
 
+## 2026-12-04 — Reading jq `@tsv` output in bash
+**What happened:** `IFS=$'\t' read -r a b c` merged an empty middle field with the next
+one, because tab is an IFS *whitespace* character and runs of it count as one separator.
+A null `state_reason` (always null for pull requests) shifted `true` into the wrong
+variable, so the pull-request check never fired. A stub test missed it because its
+fixture had a non-null value.
+**Do instead:** Never emit empty fields for `read`: give each a default in jq
+(`.x // "none"`), or use a non-whitespace separator such as `|`. Include null values
+in test fixtures.
+
 ## 2026-12-02 — Telling agent comments from maintainer comments
 **What happened:** Builder, reviewer and maintainer all post as the same GitHub user,
 so every comment has `author_association: OWNER`. Without a marker, the builder's own
