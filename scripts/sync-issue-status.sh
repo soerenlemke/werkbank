@@ -29,8 +29,10 @@ here="$(cd "$(dirname "$0")" && pwd)"
 
 sync_one() {
   local issue="$1" info state reason is_pr status current
+  # No field may be empty: tab is IFS whitespace, so `read` would merge an empty
+  # field with its neighbour (state_reason is null for pull requests).
   info="$(gh api "repos/$repo/issues/$issue" \
-    --jq '[.state, (.state_reason // ""), (.pull_request != null)] | @tsv')"
+    --jq '[.state, (.state_reason // "none"), (.pull_request != null)] | @tsv')"
   IFS=$'\t' read -r state reason is_pr <<< "$info"
 
   if [ "$is_pr" = "true" ]; then
