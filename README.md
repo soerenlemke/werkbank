@@ -43,6 +43,8 @@ around those two things:
 | PR open, under review | `status:in-review` | review agent + CI |
 | Waiting for a decision | `status:needs-human` | you |
 | Blocked | `status:blocked` | — |
+| Closed, completed | `status:done` | set when the issue is closed |
+| Closed, won't do | `status:not-planned` | set when the issue is closed |
 
 Details: [docs/workflow.md](docs/workflow.md) · Spec format: [docs/spec-format.md](docs/spec-format.md)
 · Agent roles: [docs/roles.md](docs/roles.md)
