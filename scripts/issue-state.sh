@@ -4,7 +4,9 @@
 # Usage: ./scripts/issue-state.sh <owner/repo> <issue-number> <status> [comment]
 #
 #   <status>   one of: triage, needs-spec, ready, in-progress, in-review,
-#              needs-human, blocked  (the "status:" prefix is optional)
+#              needs-human, blocked, done, not-planned
+#              (the "status:" prefix is optional; done and not-planned are for
+#              closed issues)
 #   [comment]  optional comment to post on the issue after the transition
 #
 # Afterwards the issue carries exactly one status:* label. The new label is added
@@ -17,7 +19,7 @@ usage() { echo "usage: $0 <owner/repo> <issue-number> <status> [comment]" >&2; e
 [ $# -ge 3 ] && [ $# -le 4 ] || usage
 repo="$1" issue="$2" status="${3#status:}" comment="${4:-}"
 
-valid_statuses="triage needs-spec ready in-progress in-review needs-human blocked"
+valid_statuses="triage needs-spec ready in-progress in-review needs-human blocked done not-planned"
 
 [[ "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "error: invalid repository '$repo'" >&2; usage; }
 [[ "$issue" =~ ^[0-9]+$ ]] || { echo "error: invalid issue number '$issue'" >&2; usage; }

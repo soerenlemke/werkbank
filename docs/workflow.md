@@ -13,7 +13,7 @@ infrastructure.
                    │ worth doing?
          ┌─────────┴──────────┐
          ▼                    ▼
- ┌─────────────────┐     closed (won't do)
+ ┌─────────────────┐     closed (won't do) → status:not-planned
  │status:needs-spec│
  └───────┬─────────┘
          │ spec merged in specs/, split into tasks
@@ -23,7 +23,7 @@ infrastructure.
  └─────────────┘                └────────┬─────────┘             └───────┬─────────┘
          ▲                               │ stuck / question              │ review agent + CI green
          │                               ▼                               ▼
-         │                      ┌──────────────────┐            human merges → closed
+         │                      ┌──────────────────┐     human merges → closed → status:done
          └──────────────────────┤status:needs-human│◄── changes the agent can't resolve
               human answers     └──────────────────┘
 ```
@@ -31,12 +31,16 @@ infrastructure.
 `status:blocked` can be set at any stage when the issue waits on another issue
 (name the blocker in a comment).
 
+When an issue is closed, it gets its final status: `status:done` if it was completed
+(usually by a merged pull request), `status:not-planned` if it was closed as not
+planned or as a duplicate.
+
 ## Labels
 
 Created by [`scripts/setup-labels.sh`](../scripts/setup-labels.sh) from
 [`.github/labels.yml`](../.github/labels.yml).
 
-**Status** — exactly one per open issue. Change it with
+**Status** — exactly one per issue, open or closed. Change it with
 [`scripts/issue-state.sh`](../scripts/issue-state.sh), which keeps it at exactly one:
 
 ```bash
@@ -52,6 +56,8 @@ Created by [`scripts/setup-labels.sh`](../scripts/setup-labels.sh) from
 | `status:in-review` | A PR is open and under review |
 | `status:needs-human` | Waiting for a human decision or answer |
 | `status:blocked` | Waiting on something else |
+| `status:done` | Closed as completed (set when the issue is closed) |
+| `status:not-planned` | Closed as not planned or as a duplicate (set when the issue is closed) |
 
 **Type** — one per issue: `type:idea`, `type:feature`, `type:bug`, `type:chore`, `type:docs`.
 

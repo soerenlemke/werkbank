@@ -1,7 +1,7 @@
 # Label definitions for the Werkbank workflow (see docs/workflow.md).
 # Apply with: ./scripts/setup-labels.sh owner/repo
 
-# Status — exactly one per open issue
+# Status — exactly one per issue, open or closed
 - name: "status:triage"
   color: "ededed"
   description: "New, not yet looked at"
@@ -23,6 +23,12 @@
 - name: "status:blocked"
   color: "b60205"
   description: "Waiting on something else (see comment)"
+- name: "status:done"
+  color: "1a7f37"
+  description: "Closed as completed"
+- name: "status:not-planned"
+  color: "6e7781"
+  description: "Closed as not planned or as a duplicate"
 
 # Type — one per issue
 - name: "type:idea"
