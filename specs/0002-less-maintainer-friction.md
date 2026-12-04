@@ -1,7 +1,7 @@
 ---
 id: 0002
 title: Less maintainer friction — suggestions in the review body, final status on closed issues
-status: draft
+status: approved
 owner: human
 ---
 
